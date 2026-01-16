@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClinDecide - Clinical Decision Support</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        header p {
+            margin: 10px 0 0;
+            font-size: 1.2em;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .search-bar {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        #search-input {
+            width: 100%;
+            max-width: 600px;
+            padding: 12px;
+            font-size: 1.1em;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .articles {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .article-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            transition: transform 0.2s;
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+        }
+        .article-card h3 {
+            margin-top: 0;
+            color: #007bff;
+        }
+        .article-card p {
+            margin: 10px 0;
+        }
+        .article-card a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .article-card a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #007bff;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ClinDecide</h1>
+        <p>Evidence-Based Clinical Decision Support for Healthcare Professionals</p>
+    </header>
+    <div class="container">
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search for clinical articles (e.g., 'hypertension', 'diabetes management')...">
+        </div>
+        <div class="articles" id="articles-container">
+            <!-- Sample articles (dummy data) -->
+            <div class="article-card" data-title="Hypertension Management" data-content="Guidelines for diagnosing and treating hypertension in adults, including lifestyle modifications and pharmacological options.">
+                <h3>Hypertension Management</h3>
+                <p>Guidelines for diagnosing and treating hypertension in adults, including lifestyle modifications and pharmacological options.</p>
+                <a href="#full-article-1">Read More</a>
+            </div>
+            <div class="article-card" data-title="Acute Coronary Syndrome" data-content="Evidence-based approach to diagnosing ACS, including ECG interpretation, biomarkers, and immediate interventions.">
+                <h3>Acute Coronary Syndrome</h3>
+                <p>Evidence-based approach to diagnosing ACS, including ECG interpretation, biomarkers, and immediate interventions.</p>
+                <a href="#full-article-2">Read More</a>
+            </div>
+            <div class="article-card" data-title="Diabetes Mellitus Type 2" data-content="Clinical decision-making for T2DM, covering screening, glycemic control, and complications prevention.">
+                <h3>Diabetes Mellitus Type 2</h3>
+                <p>Clinical decision-making for T2DM, covering screening, glycemic control, and complications prevention.</p>
+                <a href="#full-article-3">Read More</a>
+            </div>
+            <div class="article-card" data-title="Breast Cancer Screening" data-content="Recommendations for mammography and risk assessment in asymptomatic women.">
+                <h3>Breast Cancer Screening</h3>
+                <p>Recommendations for mammography and risk assessment in asymptomatic women.</p>
+                <a href="#full-article-4">Read More</a>
+            </div>
+            <div class="article-card" data-title="Pneumonia in Adults" data-content="Diagnostic criteria, antibiotic selection, and management strategies for community-acquired pneumonia.">
+                <h3>Pneumonia in Adults</h3>
+                <p>Diagnostic criteria, antibiotic selection, and management strategies for community-acquired pneumonia.</p>
+                <a href="#full-article-5">Read More</a>
+            </div>
+            <div class="article-card" data-title="Stroke Prevention" data-content="Anticoagulation and antiplatelet therapy for atrial fibrillation and other risk factors.">
+                <h3>Stroke Prevention</h3>
+                <p>Anticoagulation and antiplatelet therapy for atrial fibrillation and other risk factors.</p>
+                <a href="#full-article-6">Read More</a>
+            </div>
+            <div class="article-card" data-title="Asthma Management" data-content="Stepwise approach to asthma control, including inhaler techniques and biologic therapies.">
+                <h3>Asthma Management</h3>
+                <p>Stepwise approach to asthma control, including inhaler techniques and biologic therapies.</p>
+                <a href="#full-article-7">Read More</a>
+            </div>
+            <div class="article-card" data-title="Chronic Kidney Disease" data-content="Staging, monitoring, and treatment options for CKD, with focus on slowing progression.">
+                <h3>Chronic Kidney Disease</h3>
+                <p>Staging, monitoring, and treatment options for CKD, with focus on slowing progression.</p>
+                <a href="#full-article-8">Read More</a>
+            </div>
+            <div class="article-card" data-title="Depression in Primary Care" data-content="Screening tools, psychotherapy, and medication guidelines for major depressive disorder.">
+                <h3>Depression in Primary Care</h3>
+                <p>Screening tools, psychotherapy, and medication guidelines for major depressive disorder.</p>
+                <a href="#full-article-9">Read More</a>
+            </div>
+            <div class="article-card" data-title="COVID-19 Management" data-content="Updated protocols for diagnosis, treatment, and vaccination strategies in clinical settings.">
+                <h3>COVID-19 Management</h3>
+                <p>Updated protocols for diagnosis, treatment, and vaccination strategies in clinical settings.</p>
+                <a href="#full-article-10">Read More</a>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2023 ClinDecide. For educational purposes only. Consult official guidelines for clinical use.</p>
+    </footer>
+
+    <script>
+        const searchInput = document.getElementById('search-input');
+        const articles = document.querySelectorAll('.article-card');
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            articles.forEach(article => {
+                const title = article.getAttribute('data-title').toLowerCase();
+                const content = article.getAttribute('data-content').toLowerCase();
+                if (title.includes(query) || content.includes(query)) {
+                    article.style.display = 'block';
+                } else {
+                    article.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
